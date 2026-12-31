@@ -28,6 +28,13 @@ installed on the `B3dmar` org for that repo.
   partial-upgrade breakage that a lone `astro` bump would cause.
 - **Holds Astro/adapter majors** behind the Dependency Dashboard for a deliberate,
   reviewed upgrade (minors and patches flow automatically).
-- Weekly schedule (Mon before 9am, Europe/Copenhagen) + weekly lockfile maintenance.
+- No weekday window: PRs and lockfile maintenance can be raised on any Renovate run.
+  (The hosted app's runs rarely landed in the old Monday-before-9am window.)
+- Waits 7 days after a release before proposing it. `minimumReleaseAgePackageManagerSync`
+  (experimental in Renovate) makes npm apply the same age to lockfile maintenance and
+  transitive dependencies; without it, lockfile maintenance has no release date to check
+  and stays pending.
+- Security updates skip the 7 days and the major-version approval. They need Dependabot
+  alerts enabled on the repository.
 - No automerge — every update is a PR you review and merge. Enable automerge later
   per repo if you want patch/minor to self-merge on green CI.

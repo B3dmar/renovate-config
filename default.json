@@ -3,7 +3,8 @@
   "description": "Shared Renovate preset for B3dmar Astro sites. Groups the whole Astro toolchain into one PR so partial bumps never break a build, and holds majors for a deliberate manual upgrade.",
   "extends": ["config:recommended"],
   "timezone": "Europe/Copenhagen",
-  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "labels": ["dependencies"],
   "prConcurrentLimit": 5,
   "packageRules": [
@@ -27,6 +28,6 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 9am on monday"]
+    "schedule": ["at any time"]
   }
 }
