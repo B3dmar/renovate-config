@@ -30,11 +30,14 @@ installed on the `B3dmar` org for that repo.
   reviewed upgrade (minors and patches flow automatically).
 - No weekday window: PRs and lockfile maintenance can be raised on any Renovate run.
   (The hosted app's runs rarely landed in the old Monday-before-9am window.)
-- Waits 7 days after a release before proposing it. `minimumReleaseAgePackageManagerSync`
-  (experimental in Renovate) makes npm apply the same age to lockfile maintenance and
-  transitive dependencies; without it, lockfile maintenance has no release date to check
-  and stays pending.
-- Security updates skip the 7 days and the major-version approval. They need Dependabot
-  alerts enabled on the repository.
+- Waits 7 days after a release before proposing it, and passes the same age to npm so
+  lockfile maintenance and transitive dependencies follow it. This is best effort: if npm
+  cannot resolve within it, an ordinary update is retried without it and lockfile
+  maintenance reports an error. `minimumReleaseAgePackageManagerSync` (experimental) keeps
+  lockfile maintenance from waiting on a release date it does not have.
+- Security fixes for **direct** dependencies skip the 7 days and the major-version
+  approval. They are found through OSV (`osvVulnerabilityAlerts`, experimental) and, where
+  enabled, the repository's Dependabot alerts. Fixes to purely transitive packages arrive
+  through lockfile maintenance, after the 7 days.
 - No automerge — every update is a PR you review and merge. Enable automerge later
   per repo if you want patch/minor to self-merge on green CI.
